@@ -9,6 +9,7 @@ import { VerseOfTheDay } from '../faith/VerseCard';
 import { ComingUp, Greeting, HomeSection, KidGlanceCard } from './shared';
 import { eventsWindow, progressByMember } from './lib';
 import { NeedsCard } from './NeedsCard';
+import { GiftsCard } from './GiftsCard';
 
 export default function GrandparentHome() {
   const { me, family, state } = useApp();
@@ -42,6 +43,8 @@ function GrandparentHomeInner({ me, today, tz, stamp }: { me: Member; today: str
   return (
     <>
       <Greeting hello="Hello" name={me.display_name} sub={formatDate(today, { long: true })} />
+
+      <GiftsCard stamp={stamp} className="mt-3" />
 
       <VerseOfTheDay className="mt-4" />
 

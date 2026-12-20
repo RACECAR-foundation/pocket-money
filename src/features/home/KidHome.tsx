@@ -11,6 +11,7 @@ import { dayLabel } from '../help/learn/bank';
 import { useLessonsDone } from '../help/learn/useProgress';
 import { ComingUp, HomeSection, KidTaskRow, Loaded, SectionError, Skeleton } from './shared';
 import { byStatusThenDue, countsForProgress, eventsWindow, gridCols, rewardParts, sumRewards, weekRange } from './lib';
+import { GiftsCard } from './GiftsCard';
 
 export default function KidHome() {
   const { me, family, state } = useApp();
@@ -51,6 +52,8 @@ function KidHomeInner({ me, today, tz, stamp }: { me: Member; today: string; tz:
       </div>
 
       {(features.on('spotted') || proudWaiting > 0) && <ProudMoments on={features.on('spotted')} waiting={proudWaiting} stamp={stamp} />}
+
+      <GiftsCard stamp={stamp} className="mt-3" />
 
       <VerseOfTheDay className="mt-4" />
 

@@ -80,6 +80,19 @@ The parent sees something, good or bad, and records it on the spot:
 
 The same screen without a photo is a plain bonus or fine. Grandparents can only give **gifts** (reward only). Any ledger row can be reversed by a manager with a reason, so mistakes are fixable but never hidden.
 
+### 5.2.1 Gifts 🎁 — giving and receiving
+
+Part of Spotted (same switch). **Anyone in the family can give anyone else a gift**, kids included: kids to parents, kids to each other, grandparents to kids, parents to each other. The point is to practise generosity, receiving well and saying thank you, so most gifts cost nothing.
+
+- **Kinds:** a picture (photo or drawing), a Bible verse (picked from the app's World English Bible verses or typed), a story, a poem, a message, money, or a voucher (a promise like "breakfast in bed", or a real gift card with its code in the details).
+- **Occasion:** Christmas, birthday, Easter, thank you, just because, something special.
+- **Wrapped:** every gift arrives wrapped. Optionally it stays wrapped until a day (e.g. Christmas Day, family time zone). The receiver sees only who it is from until they **unwrap** it.
+- **After unwrapping:** the receiver can **say thank you** once (the giver sees it) and mark a voucher as **used**.
+- **Money:** a kid gives from their own Spending, never more than they have (a `spend` row labelled gift when they give). A kid receiving money gets a `gift` row when they unwrap it. Money between two grown-ups isn't tracked (give a voucher). The giver can **take back** a gift until it is unwrapped; a kid's money then comes back.
+- **Who sees what:** the giver and the receiver; managers also see every gift that involves a kid, except what is inside a gift to themselves before they unwrap it.
+- **Family board:** everyone sees how many gifts each person gave and received, this year and all time.
+- Limits: 20 gifts per person per day; texts up to 3,000 characters.
+
 ### 5.3 Savings and goals
 
 - Kids move money from Spending to Savings at any time.

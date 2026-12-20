@@ -3,7 +3,7 @@
 import { backend } from './backend';
 import type {
   AppState, AskEntry, Balances, BankBalance, BibleOpened, BibleOpensSummary, Device, DeviceInput, EventInput, EventOccurrence, Family,
-  FinishLessonResult, Goal, Initiative,
+  FinishLessonResult, Gift, GiftInput, GiftList, Goal, Initiative,
   InitiativeDecision, Invite,
   InvitePreview, LessonDone, LessonRewardsDue, LoginDevice, Loan, LoanRequestInput, MoneyRequest, Need, PayoutResult, PayoutRow, Pot, RequestKind, Role,
   SpotInput, Target, TargetInput,
@@ -111,6 +111,18 @@ export const api = {
       p_minutes: reward.minutes ?? 0, p_points: reward.points ?? 0, p_note: note ?? null }),
   /** The kid takes it back while it still waits. */
   cancelInitiative: (id: string) => rpc<Initiative>('cancel_initiative', { p_id: id }),
+
+  // ---- gifts 🎁 (anyone to anyone in the family) ----
+  /** The same request_id twice returns the first gift (safe to retry). A kid's money comes off their Spending. */
+  giveGift: (gift: GiftInput) => rpc<Gift>('give_gift', { p: gift }),
+  /** For me, from me, other gifts involving a kid (managers) and the family board. */
+  listGifts: () => rpc<GiftList>('list_gifts'),
+  /** The receiver unwraps it (once its day has come); money for a kid goes into their Spending. */
+  unwrapGift: (id: string) => rpc<Gift>('unwrap_gift', { p_id: id }),
+  thankGift: (id: string, thanks: string) => rpc<Gift>('thank_gift', { p_id: id, p_thanks: thanks }),
+  useGiftVoucher: (id: string) => rpc<Gift>('use_gift_voucher', { p_id: id }),
+  /** The giver takes it back while it is still wrapped. */
+  cancelGift: (id: string) => rpc<Gift>('cancel_gift', { p_id: id }),
 
   // ---- requests, goals, targets ----
   createRequest: (kind: RequestKind, amount: number, label: string | null, note: string | null) =>

@@ -2,6 +2,8 @@
 // goals, targets and the "Spotted" reward / consequence flow. Parts switched off in Family → Features show a
 // friendly "switched off" page instead (FeatureGate).
 import { Navigate, Route, Routes } from 'react-router';
+import { GiftsPage } from './Gifts';
+import { GiveGiftPage } from './GiveGift';
 import { GoalsPage } from './Goals';
 import { MoneyHome } from './MoneyHome';
 import { FeatureGate } from './parts';
@@ -20,6 +22,9 @@ export default function MoneyModule() {
       {/* Proud moments stay listable (and decidable) while Spotted is off; only sending new ones needs it. */}
       <Route path="proud" element={<ProudPage />} />
       <Route path="proud/check" element={<ProudCheckPage />} />
+      {/* Gifts 🎁: anyone to anyone. Gifts already given stay listable (and can be unwrapped) while Spotted is off. */}
+      <Route path="gifts" element={<GiftsPage />} />
+      <Route path="gifts/new" element={<FeatureGate feature="spotted"><GiveGiftPage /></FeatureGate>} />
       <Route path="requests" element={<RequestsPage />} />
       <Route path=":memberId" element={<WalletPage />} />
       <Route path=":memberId/targets" element={<FeatureGate feature="targets"><TargetsPage /></FeatureGate>} />
