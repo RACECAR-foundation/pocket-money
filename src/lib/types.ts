@@ -342,6 +342,34 @@ export interface Initiative {
   can_decide: boolean; can_cancel: boolean;
 }
 
+// ---------- gifts 🎁 (anyone to anyone in the family; part of Spotted) ----------
+export type GiftKind = 'picture' | 'verse' | 'story' | 'poem' | 'message' | 'money' | 'voucher';
+export type GiftOccasion = 'christmas' | 'birthday' | 'easter' | 'thank_you' | 'just_because' | 'other';
+export type GiftStatus = 'wrapped' | 'opened' | 'cancelled';
+/** A gift. While it is wrapped, the receiver sees only who it is from (hidden: true, kind and content null). */
+export interface Gift {
+  id: string; giver_id: string; receiver_id: string;
+  occasion: GiftOccasion;
+  /** Keep wrapped until this local date (null = can be unwrapped now). */
+  open_on: string | null;
+  status: GiftStatus;
+  created_at: string; opened_at: string | null;
+  thanks: string | null; thanked_at: string | null; used_at: string | null;
+  hidden: boolean;
+  kind: GiftKind | null;
+  title: string | null; body: string | null; note: string | null; photo_path: string | null;
+  cents: number;
+  can_unwrap: boolean; can_thank: boolean; can_use: boolean; can_cancel: boolean;
+}
+export interface GiftInput {
+  receiver_id: string; kind: GiftKind; occasion: GiftOccasion;
+  title?: string | null; body?: string | null; note?: string | null; photo_path?: string | null;
+  cents?: number; open_on?: string | null; request_id: string;
+}
+/** Gifts given and received by one family member (not counting gifts taken back). */
+export interface GiftBoardRow { member_id: string; given: number; received: number; given_year: number; received_year: number }
+export interface GiftList { for_me: Gift[]; from_me: Gift[]; family: Gift[]; board: GiftBoardRow[]; to_unwrap: number }
+
 /**
  * One kid on the pay-out overview (payout_summary, managers only). All amounts in family-currency cents.
  * The cycle runs since the latest pay-out that was not undone;

@@ -2,6 +2,7 @@ import { minutes, money, points, roleLabel } from '../../lib/format';
 import type { FeatureKey, Member } from '../../lib/types';
 import { TRACKED_LESSONS } from '../help/learn/catalog';
 import { FEATURE_INFO } from './featureList';
+import { giftWord } from '../money/giftMeta';
 
 export interface AuditEntry { id: number; actor: string | null; action: string; details: Record<string, unknown>; created_at: string }
 export interface AuditText { emoji: string; text: string; known: boolean }
@@ -150,6 +151,14 @@ export function describeAudit(e: AuditEntry, byId: Record<string, Member>, curre
     case 'initiative.thanks': return k('💛', `${who()}: proud moment ${proud()} → thanks 💛${note()}`);
     case 'initiative.talk': return k('💬', `${who()}: proud moment ${proud()} → let’s talk 💬${note()}`);
     case 'initiative.cancel': return k('🚫', `Took back a proud moment: ${proud()}`);
+    case 'gift.give': {
+      const amt = num(d.cents) ? ` of ${money(num(d.cents), currency, { whole: true })}` : '';
+      return k('🎁', `Gave ${who('to')} ${giftWord(d.kind)}${amt}${str(d.open_on) ? ` to open on ${str(d.open_on)}` : ''}`);
+    }
+    case 'gift.unwrap': return k('🎁', `Unwrapped ${giftWord(d.kind)} from ${who('from')}`);
+    case 'gift.thank': return k('🙏', `Said thank you to ${who('to')}${str(d.thanks) ? `: “${str(d.thanks)}”` : ''}`);
+    case 'gift.use': return k('🎟️', `Used the voucher${str(d.title) ? ` “${str(d.title)}”` : ''} from ${who('from')}`);
+    case 'gift.cancel': return k('↩️', `Took back ${giftWord(d.kind)} for ${who('to')}`);
     case 'bank.delete': return k('🏦', `Deleted a real bank balance of ${who()}${str(d.label) ? ` (${str(d.label)})` : ''}`);
     case 'lesson.finish': {
       const got: string[] = [];

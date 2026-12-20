@@ -14,7 +14,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     key: 'money', title: 'Money', emoji: '💶', items: [
       { key: 'allowance', emoji: '📅', label: 'Pocket money', line: 'A set amount is paid automatically every week or every month.' },
       { key: 'requests', emoji: '🙋', label: 'Requests', line: 'Kids ask before they spend money or use time, and a parent says yes or no.' },
-      { key: 'spotted', emoji: '📸', label: 'Spotted', line: 'An on-the-spot reward or consequence with a photo. Grandparents and other family can send gifts.' },
+      { key: 'spotted', emoji: '📸', label: 'Spotted', line: 'An on-the-spot reward or consequence with a photo. Everyone in the family can give each other gifts 🎁.' },
       { key: 'savings', emoji: '🐷', label: 'Savings', line: 'A savings pot next to the Wallet, so kids learn to put some aside.' },
       { key: 'interest', emoji: '📈', label: 'Interest', line: 'Savings grow a little every week, so waiting pays off.' },
       { key: 'saver_rules', emoji: '⭐', label: 'Saver rules', line: 'Bonus points for saving, and an optional penalty for saving nothing.' },

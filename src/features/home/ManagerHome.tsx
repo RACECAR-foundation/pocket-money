@@ -10,6 +10,7 @@ import { VerseOfTheDay } from '../faith/VerseCard';
 import { ComingUp, FamilyTaskRow, Greeting, HomeSection, KidGlanceCard, Loaded } from './shared';
 import { eventsWindow, progressByMember } from './lib';
 import { NeedsCard } from './NeedsCard';
+import { GiftsCard } from './GiftsCard';
 
 export default function ManagerHome() {
   const { me, family, state } = useApp();
@@ -41,6 +42,8 @@ function ManagerHomeInner({ me, today, tz, stamp }: { me: Member; today: string;
         loans={state?.counts.loans ?? 0}
         initiatives={state?.counts.initiatives ?? 0}
       />
+
+      <GiftsCard stamp={stamp} className="mt-3" />
 
       <VerseOfTheDay className="mt-4" />
 

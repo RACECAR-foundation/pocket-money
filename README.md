@@ -158,6 +158,7 @@ Everything at a glance. Parents choose what the family uses in **Family → Feat
 - ✅ **Tasks** (always there, use them if you like): jobs with a time, that can repeat by themselves, with a photo to show they're done. Approve or send back. A missed job costs a little and can be excused.
 - 🏆 **Challenges:** one-off challenges with a reward. Children can challenge their parents, or you do one together.
 - 📸 **Spotted:** a quick **Reward** or **Consequence** at the amounts set in Family rules. Grandparents and other family use it to send gifts.
+- 🎁 **Gifts:** anyone in the family gives anyone else a gift: a picture, a Bible verse, a story, a poem, a message, money or a voucher, wrapped until Christmas Day if you like. The receiver unwraps it and says thank you, and a family board shows how many gifts each person gave and received (part of Spotted).
 - ⭐ **Look what I did:** children show something good they did on their own, and a parent responds (part of Spotted).
 - 🗓️ **Calendar:** family events, reminders and birthdays, for everyone or just some of you.
 - 🛍️ **What we need:** what each child needs, for which occasion, and who's getting it (grown-ups only).
